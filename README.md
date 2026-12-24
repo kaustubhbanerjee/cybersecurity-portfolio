@@ -15,7 +15,7 @@ Welcome to my hands-on cybersecurity portfolio. Combining **15+ years of global 
 ---
 
 ## Verified Credentials & Badges
-* **[LetsDefend — Phishing Analyzer Badge](https://letsdefend.io)** *(Issued Dec 24, 2026)* — Verified static email header & phishing payload triage.
+* **[LetsDefend — Phishing Analyzer Badge](https://app.letsdefend.io/my-rewards/detail/faba5a45096c4e198e8f8b4da1aeddb5)** *(Issued Dec 24, 2026)* — Verified static email header & phishing payload triage.
 * **Cisco Introduction to Cybersecurity** *(In Progress)*
 
 ---
