@@ -1,10 +1,10 @@
 # Lab 03: SOC Email Forensics — PayPal Phishing Header & Payload Analysis
 
 ## Executive Summary
-Conducted static header and HTML payload analysis on a suspected PayPal invoice phishing email (`paypal.eml`) inside a sandboxed SOC environment. Identified a spoofed sender infrastructure (`https://uk.com` / `foresthillrestaurant.com`) abusing Google Cloud Storage (`https://googleapis.com`) to host a credential-harvesting lure (`awmmfcylwsen.html`)—a classic **Living off Trusted Sites (LoTS)** evasion technique.
+Conducted static header and HTML payload analysis on a suspected PayPal invoice phishing email (`paypal.eml`) inside a sandboxed SOC environment. Identified a spoofed sender infrastructure (`https://uk.com` / `foresthillrestaurant.com`) abusing Google Cloud Storage (`storage.googleapis.com`) to host a credential-harvesting lure (`awmmfcylwsen.html`)—a classic **Living off Trusted Sites (LoTS)** evasion technique.
 
 * **Verification Badge:** [LetsDefend — Phishing Analyzer](https://letsdefend.io)
-* **Tools Used:** Static `.eml` Header Inspection, Notepad++ Regex/Keyword Search (`http`), SPF/ARC Authentication Analysis
+* **Tools Used:** Static `.eml` Header Inspection, Notepad++ Keyword Search (`http`), SPF/ARC Authentication Analysis
 
 ---
 
@@ -15,7 +15,7 @@ Conducted static header and HTML payload analysis on a suspected PayPal invoice 
 | **Envelope `Return-Path`** | `bounce@https://uk.com` | Randomized 18-character subdomain used for bounce tracking; completely unrelated to `paypal.com`. |
 | **Originating Sender IP** | `134.195.196.43` | Extracted from `Received-SPF` and `Received: from foresthillrestaurant.com` headers. |
 | **SPF Authentication** | `pass` (for `https://uk.com`) | Attacker configured valid SPF on their own compromised/throwaway domain to bypass basic gateway rejection, failing brand alignment against `paypal.com`. |
-| **Malicious Payload Domain** | `https://googleapis.com` | Legitimate Google Cloud Storage infrastructure abused to host the HTML credential harvester (`/hqyoqsatgthj/awmmfcylwsen.html`). |
+| **Malicious Payload Domain** | `storage.googleapis.com` | Legitimate Google Cloud Storage infrastructure abused to host the HTML credential harvester (`/hqyoqsatgthj/awmmfcylwsen.html`). |
 | **Target Recipient** | `krystyelia@gmail.com` | Extracted from `Delivered-To` and `Received ... for` SMTP routing headers. |
 
 ---
@@ -24,7 +24,7 @@ Conducted static header and HTML payload analysis on a suspected PayPal invoice 
 
 1. **Safe Artifact Handling:** Extracted `PhishingChallenge.zip` inside an isolated sandbox VM and inspected `paypal.eml` strictly as raw plain text without rendering active HTML scripts or external tracking pixels.
 2. **SMTP Routing & Authentication Triage:** Traced `Received` headers bottom-to-top to identify the true originating relay (`134.195.196.43` via `caponr145.org` / `foresthillrestaurant.com`) and confirmed `Return-Path` domain mismatch against the purported PayPal sender.
-3. **Payload URL Extraction:** Queried the HTML body (`windows-1252` encoded invoice lure) for embedded `http` anchors, isolating three malicious redirect links pointing to `https://googleapis.com`.
+3. **Payload URL Extraction:** Queried the HTML body (`windows-1252` encoded invoice lure) for embedded `http` anchors, isolating three malicious redirect links pointing to `storage.googleapis.com`.
 
 ---
 
