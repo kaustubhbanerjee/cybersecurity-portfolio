@@ -3,7 +3,7 @@
 ## Executive Summary
 Conducted static header and HTML payload analysis on a suspected PayPal invoice phishing email (`paypal.eml`) inside a sandboxed SOC environment. Identified a spoofed sender infrastructure (`rjttznyzjjzydnillquh[.]designclub[.]uk[.]com` / `foresthillrestaurant[.]com`) abusing Google Cloud Storage (`storage[.]googleapis[.]com`) to host a credential-harvesting lure (`awmmfcylwsen.html`)—a classic **Living off Trusted Sites (LoTS)** evasion technique.
 
-* **Verification Badge:** [LetsDefend — Phishing Analyzer](https://letsdefend.io)
+* **Verification Badge:** [LetsDefend — Phishing Analyzer]((https://app.letsdefend.io/my-rewards/detail/faba5a45096c4e198e8f8b4da1aeddb5)
 * **Tools Used:** Static `.eml` Header Inspection, Notepad++ Keyword Search (`http`), SPF/ARC Authentication Analysis
 
 ---
